@@ -426,7 +426,11 @@ class HarnessEngine:
         elif target == "grok":
             launch_cmd = ["grok", f"Continue from handoff context in {live_path or '<context-file>'}"]
         elif target == "antigravity":
-            launch_cmd = ["agy", effective_cwd]
+            launch_cmd = [
+                "agy",
+                "-i",
+                f"Continue from handoff context in {live_path or '.harness/LIVE_CONTEXT.md'}",
+            ]
 
         return {
             "source_agent": bundle.source_agent,

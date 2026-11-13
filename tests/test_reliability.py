@@ -338,6 +338,12 @@ class TestHandoffReliability(unittest.TestCase):
         third_sync = watcher.sync_changed_workspaces()
         self.assertEqual(third_sync, [str(missing_ws / '.harness' / 'LIVE_CONTEXT.md')])
 
+    def test_antigravity_launch_cmd_uses_prompt_interactive_flag(self):
+        res = self.engine.switch_session(to_agent='antigravity', from_agent='claude', dry_run=True)
+        self.assertEqual(res['launch_cmd'][0], 'agy')
+        self.assertIn('-i', res['launch_cmd'])
+        self.assertNotIn(res['cwd'], res['launch_cmd'])
+
 
 if __name__ == '__main__':
     unittest.main()
