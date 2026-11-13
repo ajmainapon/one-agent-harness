@@ -522,9 +522,11 @@ class CodexAdapter(BaseAdapter):
                     "cwd": effective_cwd,
                     "runtime_workspace_roots": [effective_cwd],
                     "originator": "codex-tui",
+                    "cli_version": "0.168.0",
                     "source": "cli",
                     "thread_source": "user",
                     "model_provider": "openai",
+                    "history_mode": "paginated",
                 },
             },
             {

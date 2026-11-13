@@ -344,6 +344,15 @@ class TestHandoffReliability(unittest.TestCase):
         self.assertIn('-i', res['launch_cmd'])
         self.assertNotIn(res['cwd'], res['launch_cmd'])
 
+    def test_codex_injected_session_meta_includes_cli_version(self):
+        bundle = self.engine.extract_bundle(source_agent='claude')
+        session_id = self.engine.adapters['codex'].inject_session(bundle)
+        rollouts = list((Path(self.fixture.codex_home) / 'sessions').rglob(f'*{session_id}.jsonl'))
+        self.assertEqual(len(rollouts), 1)
+        first_line = json.loads(rollouts[0].read_text().splitlines()[0])
+        self.assertEqual(first_line['type'], 'session_meta')
+        self.assertTrue(first_line['payload'].get('cli_version'))
+
 
 if __name__ == '__main__':
     unittest.main()
